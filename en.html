@@ -118,6 +118,14 @@ section { display: flex; flex-direction: column; gap: 22px; }
 .method span { font-size: 0.84rem; color: var(--muted); line-height: 1.4; }
 .method .par { font-family: var(--mono); font-size: 0.76rem; color: var(--accent); }
 
+.lam { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 700px) { .lam { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lam li { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lam img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; }
+.lam span { font-size: 0.84rem; color: var(--muted); }
+.crumbs-fig { background: var(--plate); border: 1px solid var(--rule); border-radius: 8px; padding: 10px; }
+.crumbs-fig img { display: block; width: 100%; height: auto; }
+ul.plain.done li::before { content: "✓"; width: auto; height: auto; background: none; color: var(--accent); font-weight: 700; top: 0; left: 0; }
 /* preliminary data */
 .note { font-size: 0.82rem; color: var(--muted); }
 .tbl-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
@@ -225,7 +233,7 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
       <span class="kicker">Innovation voucher · USAMV Cluj-Napoca × Dina Selin</span>
       <h1>PRO<span>-</span>OLEOGEL</h1>
       <p class="lede">Flaky, layered croissants with less saturated fat: laminated with structured sunflower oil and leavened with sourdough.</p>
-      <p class="sub">Design, development and characterisation of reduced-fat croissants using protein-oil emulgels as laminating-fat replacers and sourdough (maia) as a functional leavening agent</p>
+      <p class="sub">Reformulating puff pastry dough with proteo-oleic emulgels to optimise its nutritional profile</p>
     </div>
   </div>
 </header>
@@ -233,10 +241,10 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
 <main>
   <div class="wrap">
     <div class="figures" aria-label="The project in figures">
-      <div class="fig"><b>20-30%</b><span>target reduction in saturated fat</span></div>
-      <div class="fig"><b>2</b><span>leavening routes: yeast and sourdough</span></div>
-      <div class="fig"><b>6 months</b><span>July - December 2026</span></div>
-      <div class="fig"><b>4</b><span>objectives, from emulgel to transfer</span></div>
+      <div class="fig"><b>21-26%</b><span>fewer saturated fatty acids than butter or margarine croissants</span></div>
+      <div class="fig"><b>10</b><span>croissant variants produced and analysed</span></div>
+      <div class="fig"><b>10 days</b><span>shelf life established</span></div>
+      <div class="fig"><b>3 Dec</b><span>2026: validated in production at Dina Selin</span></div>
           </div>
   </div>
 
@@ -249,18 +257,16 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
       <p>The research is carried out by a team from the Faculty of Food Science and Technology at USAMV Cluj-Napoca and adapted to the production capacity of Dina Selin Sweets, an artisanal pastry and confectionery workshop in Dej.</p>
     </div>
     <div class="side">
-      <div class="chart" role="img" aria-label="Saturated fat relative to the conventional croissant: conventional 100 percent; reformulated target 70 to 80 percent">
-        <h3>Saturated fat, relative to the conventional croissant</h3>
-        <div class="bar-row">
-          <div class="lab"><span>Conventional laminating fat</span><b>100%</b></div>
-          <div class="track"><i class="b-conv"></i></div>
-        </div>
-        <div class="bar-row">
-          <div class="lab"><span>Emulgel, project target</span><b>70-80%</b></div>
-          <div class="track"><i class="b-new"></i><span class="b-new-range"></span></div>
-        </div>
-        <div class="axis"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div>
-        <small>Target set in the project proposal (a reduction of at least 20-30%); actual values will be measured on the finished croissants.</small>
+      <div class="chart" role="img" aria-label="Saturated fatty acid fraction, yeast then sourdough: butter 58 and 61 percent; margarine 58 and 60; emulgel V1 45 and 45; emulgel V2 46 and 46; oil 44 and 52">
+        <h3>Saturated fatty acids in the croissants</h3>
+        <div class="legend"><span><i class="b-y"></i>yeast</span><span><i class="b-s"></i>sourdough</span></div>
+        <div class="bar-row"><div class="lab"><span>Butter</span><b>58 · 61%</b></div><div class="duo"><div class="track"><i class="b-y" style="width:72.5%"></i></div><div class="track"><i class="b-s" style="width:76.2%"></i></div></div></div>
+        <div class="bar-row"><div class="lab"><span>Margarine</span><b>58 · 60%</b></div><div class="duo"><div class="track"><i class="b-y" style="width:72.5%"></i></div><div class="track"><i class="b-s" style="width:75.0%"></i></div></div></div>
+        <div class="bar-row"><div class="lab"><span>Emulgel V1</span><b>45 · 45%</b></div><div class="duo"><div class="track"><i class="b-y" style="width:56.2%"></i></div><div class="track"><i class="b-s" style="width:56.2%"></i></div></div></div>
+        <div class="bar-row"><div class="lab"><span>Emulgel V2</span><b>46 · 46%</b></div><div class="duo"><div class="track"><i class="b-y" style="width:57.5%"></i></div><div class="track"><i class="b-s" style="width:57.5%"></i></div></div></div>
+        <div class="bar-row"><div class="lab"><span>Oil (control)</span><b>44 · 52%</b></div><div class="duo"><div class="track"><i class="b-y" style="width:55.0%"></i></div><div class="track"><i class="b-s" style="width:65.0%"></i></div></div></div>
+        <div class="axis"><span>0</span><span>20</span><span>40</span><span>60</span><span>80%</span></div>
+        <small>Percentage of C14:0 + C16:0 + C18:0 in the sum of C14:0, C16:0, C18:0, C18:1 n-9 and C18:2 n-6. The project target, a 20-30% reduction, was met: the emulgel croissants have a saturated fraction 21-26% lower than butter or margarine croissants.</small>
       </div>
     </div>
   </div>
@@ -300,22 +306,68 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
       <div class="g-row"><span>Website</span><div class="g-track"><i style="left:4.2%;width:95.8%;opacity:0.45"></i></div></div>
       <div class="g-axis"><span></span><div><span>wk 1</span><span>6</span><span>12</span><span>18</span><span>24</span></div></div>
     </div>
-    <p style="font-size:0.82rem;color:var(--muted)">Photographs of the emulgels and of the project's croissant batches will be added as the work progresses.</p>
+    <h3>The laminated dough, with the five fats</h3>
+    <ol class="lam">
+      <li><img src="lam-unt.jpg" alt="Croissant dough laminated with butter, cut to show the layers" loading="lazy"><span>Butter</span></li>
+      <li><img src="lam-margarina.jpg" alt="Croissant dough laminated with margarine, cut to show the layers" loading="lazy"><span>Margarine</span></li>
+      <li><img src="lam-emulgel-v1.jpg" alt="Croissant dough laminated with emulgel V1, cut to show the layers" loading="lazy"><span>Emulgel V1</span></li>
+      <li><img src="lam-emulgel-v2.jpg" alt="Croissant dough laminated with emulgel V2, cut to show the layers" loading="lazy"><span>Emulgel V2</span></li>
+      <li><img src="lam-ulei.jpg" alt="Croissant dough laminated with sunflower oil, cut to show the layers" loading="lazy"><span>Sunflower oil</span></li>
+    </ol>
+    <p class="note">Butter and margarine gave continuous dough-fat layers, the emulgels discontinuous layers, and the oil even layers but with heavy seepage during lamination.</p>
   </div></section>
 
   <section id="results"><div class="wrap stack">
     <span class="kicker">Results</span>
-    <h2>What the project leaves behind</h2>
-    <ul class="plain">
-      <li>an optimised protein-oil emulgel formulation validated as a laminating fat for croissant dough;</li>
-      <li>a technological recipe for reduced-fat croissants with sourdough;</li>
-      <li>a comparative quality report (physico-chemical, rheological, microbiological and sensory) against the control product;</li>
-      <li>a product technical sheet, nutritional profile per 100 g, storage conditions and a HACCP plan for the production flow;</li>
-      <li>a sustainability and circular-economy report, including a screening LCA;</li>
-      <li>technological recommendations and good-practice guides for Dina Selin, and preliminary documentation for a possible patent application.</li>
+    <h2>What the project achieved</h2>
+    <p class="goal">The project ended in December 2026 with all activities and deliverables completed. Two proteo-oleic emulgel formulations were developed, and 10 croissant variants were produced, laminated with butter, margarine, emulgel V1, emulgel V2 or oil (control), each leavened with yeast or with sourdough discard.</p>
+    <div class="kpis">
+      <div class="kpi"><b>21-26%</b><span>lower saturated fatty acid fraction in the emulgel croissants (45-46%) than with butter (58-61%) or margarine (58-60%)</span></div>
+      <div class="kpi"><b>18.4-20.8 g</b><span>fat per 100 g in the emulgel croissants, against 19.7-23.1 g with butter and 22.4-23.0 g with margarine</span></div>
+      <div class="kpi"><b>0 CFU/g</b><span>yeasts and moulds in all 10 samples; shelf life established at 10 days</span></div>
+      <div class="kpi"><b>21</b><span>assessors in the hedonic and JAR tests; emulgel V1 croissants with sourdough were liked most</span></div>
+    </div>
+    <h3>The emulgels against conventional laminating fats</h3>
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Laminating fat</th><th>Fat, %</th><th>G′, Pa</th><th>G″, Pa</th><th>Hardness, N</th><th>Adhesiveness, mJ</th><th>Cohesiveness</th></tr></thead>
+      <tbody>
+        <tr><td>Butter</td><td>82</td><td>188,540</td><td>27,776</td><td>1.16</td><td>1.50</td><td>0.36</td></tr>
+        <tr><td>Margarine</td><td>80</td><td>14,486</td><td>5,284</td><td>1.78</td><td>3.30</td><td>0.52</td></tr>
+        <tr class="em"><td>Emulgel V1</td><td>38</td><td>3,919</td><td>725</td><td>1.78</td><td>0.13</td><td>0.72</td></tr>
+        <tr class="em"><td>Emulgel V2</td><td>35</td><td>11,798</td><td>2,273</td><td>4.27</td><td>0.27</td><td>0.76</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Oscillatory rheology at 1 Hz and texture profile analysis. Both emulgels behave as solid gels (G′ > G″); V2 comes close to margarine in elastic modulus, and V1 matches margarine in hardness. Both are far less sticky and more cohesive than the conventional fats.</p>
+    <h3>Croissant composition (per 100 g)</h3>
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Laminating fat</th><th>Leavening</th><th>Fat, g</th><th>Protein, g</th><th>Energy, kcal</th><th>Saturated FA, %</th></tr></thead>
+      <tbody>
+        <tr><td>Butter</td><td>yeast</td><td>23.10</td><td>12.68</td><td>422</td><td>58</td></tr>
+        <tr><td></td><td>sourdough</td><td>19.74</td><td>13.17</td><td>422</td><td>61</td></tr>
+        <tr><td>Margarine</td><td>yeast</td><td>23.03</td><td>12.91</td><td>441</td><td>58</td></tr>
+        <tr><td></td><td>sourdough</td><td>22.41</td><td>13.09</td><td>435</td><td>60</td></tr>
+        <tr class="em"><td>Emulgel V1</td><td>yeast</td><td>20.75</td><td>12.14</td><td>417</td><td>45</td></tr>
+        <tr class="em"><td></td><td>sourdough</td><td>19.54</td><td>12.29</td><td>429</td><td>45</td></tr>
+        <tr class="em"><td>Emulgel V2</td><td>yeast</td><td>18.99</td><td>12.60</td><td>404</td><td>46</td></tr>
+        <tr class="em"><td></td><td>sourdough</td><td>18.41</td><td>13.42</td><td>393</td><td>46</td></tr>
+        <tr><td>Oil (control)</td><td>yeast</td><td>15.03</td><td>10.31</td><td>396</td><td>44</td></tr>
+        <tr><td></td><td>sourdough</td><td>13.51</td><td>10.61</td><td>386</td><td>52</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Mean values from the scientific report. Some differences in total fat fall within the variability between determinations. The oil controls received 140 g of oil instead of 340 g of laminating fat, because the oil seeped out during lamination.</p>
+    <figure><h3>Croissant cross-sections</h3>
+    <div class="crumbs-fig"><img src="crumbs.jpg" alt="Cross-sections of the 10 croissant variants: butter, margarine, emulgel V1, emulgel V2 and oil, each leavened with yeast and with sourdough; labels in Romanian" width="1251" height="601" loading="lazy"></div>
+    <figcaption>Margarine gave the best honeycomb crumb, followed by butter, emulgel V1 and emulgel V2. Labels in Romanian: unt = butter, margarină = margarine, ulei = oil, drojdie = yeast, maia = sourdough.</figcaption></figure>
+    <h3>Deliverables</h3>
+    <ul class="plain done">
+      <li>an optimised proteo-oleic emulgel formulation, validated for croissant production; emulgel V1 is recommended for implementation;</li>
+      <li>a characterisation report on the rheology, texture and stability of the emulgels;</li>
+      <li>the recipe and technological protocol for reduced-fat sourdough croissants (lamination, fermentation, baking);</li>
+      <li>a comparative quality report (physico-chemical, microbiological and sensory);</li>
+      <li>a report on sustainability and fit with circular-economy principles;</li>
+      <li>the product technical sheet, HACCP plan, implementation guide and work protocols, handed over to the beneficiary; the products were validated under real production conditions in the Dina Selin workshop on 3 December 2026.</li>
     </ul>
-    <p>Results obtained: <span class="todo">public summary, at project end</span></p>
-    <p>Dissemination: <span class="todo">articles, conference papers, events</span></p>
+    <p><b>Dissemination:</b> a scientific article is in preparation for an ISI-indexed food science journal. The list of publications will be updated here.</p>
   </div></section>
 
   <section id="team"><div class="wrap stack">
@@ -373,7 +425,7 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
         <p>A family-run pastry and confectionery workshop in Dej, known locally for artisanal products: choux pastries, macarons, platters, savoury pastries, candy bars, custom and wedding cakes. It grew from a small business started in 2011 as Selin Dina Întreprindere Individuală.</p>
         <p>Based on its 2024 financial statements, it ranked first in Top Profit România 2025 among food-industry micro-enterprises in Dej. Through this project it is extending its range towards premium pastry products with an improved nutritional profile.</p>
         <div class="tags"><span>Artisanal pastry</span><span>Top Profit România 2025</span></div>
-        <p>Beneficiary lead: Cristina Selin</p>
+        <p>Beneficiary lead: Cristina Gînga-Selin</p>
         <p><a href="https://dina-selin.ro/">dina-selin.ro</a> · <a href="https://www.instagram.com/dina.selin">Instagram</a></p>
       </div>
       <div class="org">
@@ -385,6 +437,8 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
       </div>
     </div>
     <dl class="ledger" aria-label="Project fact sheet">
+      <div><dt>Title</dt><dd>Reformularea aluatului foietaj prin utilizarea emulgelurilor proteo-oleice pentru optimizarea profilului nutrițional</dd></div>
+      <div><dt>Status</dt><dd>Completed; all deliverables achieved</dd></div>
       <div><dt>Call</dt><dd class="mono">PN-IV-INO-CI-2025-1</dd></div>
       <div><dt>Project code</dt><dd class="mono">PN-IV-P7-7.1-CI-2025-0058</dd></div>
       <div><dt>Funding contract</dt><dd>no. 13CI/2026</dd></div>
@@ -414,7 +468,7 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
     <img src="dinaselin.jpg" alt="Dina Selin logo">
   </div>
   <p>This project is funded by the Romanian Ministry of Education and Research, through UEFISCDI, under the National Plan for Research, Development and Innovation 2022-2027 (PNCDI IV), Innovation Voucher instrument, project code PN-IV-P7-7.1-CI-2025-0058, contract no. 13CI/2026.</p>
-  <p>Last updated: 16 October 2026</p>
+  <p>Last updated: 9 December 2026</p>
 </div></footer>
 </div>
 

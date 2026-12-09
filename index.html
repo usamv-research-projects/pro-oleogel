@@ -118,6 +118,14 @@ section { display: flex; flex-direction: column; gap: 22px; }
 .method span { font-size: 0.84rem; color: var(--muted); line-height: 1.4; }
 .method .par { font-family: var(--mono); font-size: 0.76rem; color: var(--accent); }
 
+.lam { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 700px) { .lam { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lam li { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lam img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; }
+.lam span { font-size: 0.84rem; color: var(--muted); }
+.crumbs-fig { background: var(--plate); border: 1px solid var(--rule); border-radius: 8px; padding: 10px; }
+.crumbs-fig img { display: block; width: 100%; height: auto; }
+ul.plain.done li::before { content: "✓"; width: auto; height: auto; background: none; color: var(--accent); font-weight: 700; top: 0; left: 0; }
 /* preliminary data */
 .note { font-size: 0.82rem; color: var(--muted); }
 .tbl-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
@@ -225,7 +233,7 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
       <span class="kicker">Cec de inovare · USAMV Cluj-Napoca × Dina Selin</span>
       <h1>PRO<span>-</span>OLEOGEL</h1>
       <p class="lede">Croissante fragede, cu straturi bine definite și mai puține grăsimi saturate: laminate cu ulei de floarea-soarelui structurat și dospite cu maia.</p>
-      <p class="sub">Proiectarea, dezvoltarea și caracterizarea unor croissante cu conținut redus de grăsimi, folosind emulgeluri proteină-ulei ca înlocuitori ai grăsimii de laminat și maiaua ca agent de dospire funcțional</p>
+      <p class="sub">Reformularea aluatului foietaj prin utilizarea emulgelurilor proteo-oleice pentru optimizarea profilului nutrițional</p>
     </div>
   </div>
 </header>
@@ -233,10 +241,10 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
 <main>
   <div class="wrap">
     <div class="figures" aria-label="Proiectul în cifre">
-      <div class="fig"><b>20-30%</b><span>reducerea țintă a grăsimilor saturate</span></div>
-      <div class="fig"><b>2</b><span>tipuri de dospire: drojdie și maia</span></div>
-      <div class="fig"><b>6 luni</b><span>iulie - decembrie 2026</span></div>
-      <div class="fig"><b>4</b><span>obiective, de la emulgel la transfer</span></div>
+      <div class="fig"><b>21-26%</b><span>mai puțini acizi grași saturați decât la croissantele cu unt sau margarină</span></div>
+      <div class="fig"><b>10</b><span>variante de croissant produse și analizate</span></div>
+      <div class="fig"><b>10 zile</b><span>termen de valabilitate stabilit</span></div>
+      <div class="fig"><b>3 dec.</b><span>2026: validare în producție la Dina Selin</span></div>
           </div>
   </div>
 
@@ -249,18 +257,16 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
       <p>Cercetarea este realizată de o echipă a Facultății de Știința și Tehnologia Alimentelor din cadrul USAMV Cluj-Napoca și este adaptată capacității de producție a Dina Selin Sweets, un laborator artizanal de patiserie și cofetărie din Dej.</p>
     </div>
     <div class="side">
-      <div class="chart" role="img" aria-label="Grăsimi saturate față de croissantul convențional: convențional 100 la sută; ținta pentru produsul reformulat 70-80 la sută">
-        <h3>Grăsimi saturate, față de croissantul convențional</h3>
-        <div class="bar-row">
-          <div class="lab"><span>Grăsime de laminat convențională</span><b>100%</b></div>
-          <div class="track"><i class="b-conv"></i></div>
-        </div>
-        <div class="bar-row">
-          <div class="lab"><span>Emulgel, ținta proiectului</span><b>70-80%</b></div>
-          <div class="track"><i class="b-new"></i><span class="b-new-range"></span></div>
-        </div>
-        <div class="axis"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div>
-        <small>Țintă stabilită în propunerea de proiect (o reducere de cel puțin 20-30%); valorile reale vor fi măsurate pe croissantele finite.</small>
+      <div class="chart" role="img" aria-label="Fracția de acizi grași saturați, drojdie apoi maia: unt 58 și 61 la sută; margarină 58 și 60; emulgel V1 45 și 45; emulgel V2 46 și 46; ulei 44 și 52">
+        <h3>Acizi grași saturați în croissante</h3>
+        <div class="legend"><span><i class="b-y"></i>drojdie</span><span><i class="b-s"></i>maia</span></div>
+        <div class="bar-row"><div class="lab"><span>Unt</span><b>58 · 61%</b></div><div class="duo"><div class="track"><i class="b-y" style="width:72.5%"></i></div><div class="track"><i class="b-s" style="width:76.2%"></i></div></div></div>
+        <div class="bar-row"><div class="lab"><span>Margarină</span><b>58 · 60%</b></div><div class="duo"><div class="track"><i class="b-y" style="width:72.5%"></i></div><div class="track"><i class="b-s" style="width:75.0%"></i></div></div></div>
+        <div class="bar-row"><div class="lab"><span>Emulgel V1</span><b>45 · 45%</b></div><div class="duo"><div class="track"><i class="b-y" style="width:56.2%"></i></div><div class="track"><i class="b-s" style="width:56.2%"></i></div></div></div>
+        <div class="bar-row"><div class="lab"><span>Emulgel V2</span><b>46 · 46%</b></div><div class="duo"><div class="track"><i class="b-y" style="width:57.5%"></i></div><div class="track"><i class="b-s" style="width:57.5%"></i></div></div></div>
+        <div class="bar-row"><div class="lab"><span>Ulei (martor)</span><b>44 · 52%</b></div><div class="duo"><div class="track"><i class="b-y" style="width:55.0%"></i></div><div class="track"><i class="b-s" style="width:65.0%"></i></div></div></div>
+        <div class="axis"><span>0</span><span>20</span><span>40</span><span>60</span><span>80%</span></div>
+        <small>Procent din suma acizilor C14:0, C16:0, C18:0, C18:1 n-9 și C18:2 n-6 (C14:0 + C16:0 + C18:0). Ținta proiectului, o reducere de 20-30%, a fost atinsă: emulgelurile au o fracție saturată cu 21-26% mai mică decât croissantele cu unt sau margarină.</small>
       </div>
     </div>
   </div>
@@ -300,22 +306,68 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
       <div class="g-row"><span>Pagina web</span><div class="g-track"><i style="left:4.2%;width:95.8%;opacity:0.45"></i></div></div>
       <div class="g-axis"><span></span><div><span>săpt. 1</span><span>6</span><span>12</span><span>18</span><span>24</span></div></div>
     </div>
-    <p style="font-size:0.82rem;color:var(--muted)">Fotografiile emulgelurilor și ale șarjelor de croissante din proiect vor fi adăugate pe măsură ce lucrările avansează.</p>
+    <h3>Aluatul laminat, cu cele cinci grăsimi</h3>
+    <ol class="lam">
+      <li><img src="lam-unt.jpg" alt="Aluat de croissant laminat cu unt, secționat pentru a arăta straturile" loading="lazy"><span>Unt</span></li>
+      <li><img src="lam-margarina.jpg" alt="Aluat de croissant laminat cu margarină, secționat pentru a arăta straturile" loading="lazy"><span>Margarină</span></li>
+      <li><img src="lam-emulgel-v1.jpg" alt="Aluat de croissant laminat cu emulgel V1, secționat pentru a arăta straturile" loading="lazy"><span>Emulgel V1</span></li>
+      <li><img src="lam-emulgel-v2.jpg" alt="Aluat de croissant laminat cu emulgel V2, secționat pentru a arăta straturile" loading="lazy"><span>Emulgel V2</span></li>
+      <li><img src="lam-ulei.jpg" alt="Aluat de croissant laminat cu ulei de floarea-soarelui, secționat pentru a arăta straturile" loading="lazy"><span>Ulei de floarea-soarelui</span></li>
+    </ol>
+    <p class="note">Untul și margarina au dat straturi continue de aluat și grăsime, emulgelurile straturi discontinue, iar uleiul straturi uniforme, dar cu exsudare puternică la laminare.</p>
   </div></section>
 
   <section id="results"><div class="wrap stack">
     <span class="kicker">Rezultate</span>
-    <h2>Ce rămâne după proiect</h2>
-    <ul class="plain">
-      <li>o formulare optimizată de emulgel proteină-ulei, validată ca grăsime de laminat pentru aluatul de croissant;</li>
-      <li>o rețetă tehnologică pentru croissante cu conținut redus de grăsimi și maia;</li>
-      <li>un raport comparativ de calitate (fizico-chimic, reologic, microbiologic și senzorial) în raport cu produsul martor;</li>
-      <li>fișa tehnică a produsului, profilul nutrițional la 100 g, condițiile de depozitare și planul HACCP pentru fluxul de producție;</li>
-      <li>un raport privind sustenabilitatea și economia circulară, inclusiv un screening LCA;</li>
-      <li>recomandări tehnologice și ghiduri de bune practici pentru Dina Selin, precum și documentația preliminară pentru o eventuală cerere de brevet.</li>
+    <h2>Ce a realizat proiectul</h2>
+    <p class="goal">Proiectul s-a încheiat în decembrie 2026, cu toate activitățile și livrabilele realizate. Au fost obținute două formulări de emulgel proteo-oleic și au fost produse 10 variante de croissant, laminate cu unt, margarină, emulgel V1, emulgel V2 sau ulei (martor), fiecare dospită cu drojdie sau cu discard de maia.</p>
+    <div class="kpis">
+      <div class="kpi"><b>21-26%</b><span>fracție de acizi grași saturați mai mică la croissantele cu emulgel (45-46%) decât la cele cu unt (58-61%) sau margarină (58-60%)</span></div>
+      <div class="kpi"><b>18,4-20,8 g</b><span>grăsimi la 100 g în croissantele cu emulgel, față de 19,7-23,1 g cu unt și 22,4-23,0 g cu margarină</span></div>
+      <div class="kpi"><b>0 UFC/g</b><span>drojdii și mucegaiuri în toate cele 10 probe; termen de valabilitate stabilit la 10 zile</span></div>
+      <div class="kpi"><b>21</b><span>evaluatori în testul hedonic și JAR; croissantele cu emulgel V1 și maia au fost cele mai apreciate</span></div>
+    </div>
+    <h3>Emulgelurile, comparate cu grăsimile convenționale</h3>
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Grăsime de laminat</th><th>Grăsime, %</th><th>G′, Pa</th><th>G″, Pa</th><th>Duritate, N</th><th>Adezivitate, mJ</th><th>Coeziune</th></tr></thead>
+      <tbody>
+        <tr><td>Unt</td><td>82</td><td>188.540</td><td>27.776</td><td>1,16</td><td>1,50</td><td>0,36</td></tr>
+        <tr><td>Margarină</td><td>80</td><td>14.486</td><td>5.284</td><td>1,78</td><td>3,30</td><td>0,52</td></tr>
+        <tr class="em"><td>Emulgel V1</td><td>38</td><td>3.919</td><td>725</td><td>1,78</td><td>0,13</td><td>0,72</td></tr>
+        <tr class="em"><td>Emulgel V2</td><td>35</td><td>11.798</td><td>2.273</td><td>4,27</td><td>0,27</td><td>0,76</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Reologie oscilatorie la 1 Hz și analiza profilului de textură. Ambele emulgeluri se comportă ca geluri solide (G′ > G″); V2 se apropie de margarină ca modul elastic, iar V1 are aceeași duritate ca margarina. Ambele sunt mult mai puțin lipicioase și mai coezive decât grăsimile convenționale.</p>
+    <h3>Compoziția croissantelor (la 100 g)</h3>
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Grăsime de laminat</th><th>Dospire</th><th>Grăsimi, g</th><th>Proteine, g</th><th>Energie, kcal</th><th>AG saturați, %</th></tr></thead>
+      <tbody>
+        <tr><td>Unt</td><td>drojdie</td><td>23,10</td><td>12,68</td><td>422</td><td>58</td></tr>
+        <tr><td></td><td>maia</td><td>19,74</td><td>13,17</td><td>422</td><td>61</td></tr>
+        <tr><td>Margarină</td><td>drojdie</td><td>23,03</td><td>12,91</td><td>441</td><td>58</td></tr>
+        <tr><td></td><td>maia</td><td>22,41</td><td>13,09</td><td>435</td><td>60</td></tr>
+        <tr class="em"><td>Emulgel V1</td><td>drojdie</td><td>20,75</td><td>12,14</td><td>417</td><td>45</td></tr>
+        <tr class="em"><td></td><td>maia</td><td>19,54</td><td>12,29</td><td>429</td><td>45</td></tr>
+        <tr class="em"><td>Emulgel V2</td><td>drojdie</td><td>18,99</td><td>12,60</td><td>404</td><td>46</td></tr>
+        <tr class="em"><td></td><td>maia</td><td>18,41</td><td>13,42</td><td>393</td><td>46</td></tr>
+        <tr><td>Ulei (martor)</td><td>drojdie</td><td>15,03</td><td>10,31</td><td>396</td><td>44</td></tr>
+        <tr><td></td><td>maia</td><td>13,51</td><td>10,61</td><td>386</td><td>52</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Valori medii din raportul științific. Unele diferențe de grăsime totală se încadrează în variabilitatea dintre determinări. Martorii cu ulei au primit 140 g de ulei în loc de 340 g de grăsime de laminat, deoarece uleiul a exsudat la laminare.</p>
+    <figure><h3>Secțiunea croissantelor</h3>
+    <div class="crumbs-fig"><img src="crumbs.jpg" alt="Secțiunile celor 10 variante de croissant: unt, margarină, emulgel V1, emulgel V2 și ulei, fiecare dospită cu drojdie și cu maia" width="1251" height="601" loading="lazy"></div>
+    <figcaption>Cel mai bun aspect de fagure l-au avut croissantele cu margarină, urmate de cele cu unt, emulgel V1 și emulgel V2.</figcaption></figure>
+    <h3>Livrabile</h3>
+    <ul class="plain done">
+      <li>formularea optimizată de emulgel proteo-oleic, validată pentru fabricarea croissantelor; emulgelul V1 este recomandat pentru implementare;</li>
+      <li>raportul de caracterizare reologică, texturală și a stabilității emulgelurilor;</li>
+      <li>rețeta și protocolul tehnologic pentru croissante cu conținut redus de grăsimi și maia (laminare, fermentare, coacere);</li>
+      <li>raportul de evaluare comparativă a calității (fizico-chimică, microbiologică și senzorială);</li>
+      <li>raportul privind sustenabilitatea și încadrarea în principiile economiei circulare;</li>
+      <li>fișa tehnică a produsului, planul HACCP, ghidul de implementare și protocoalele de lucru, predate beneficiarului; preparatele au fost validate în condiții reale de producție, în laboratorul Dina Selin, la 3 decembrie 2026.</li>
     </ul>
-    <p>Rezultate obținute: <span class="todo">rezumat public, la finalul proiectului</span></p>
-    <p>Diseminare: <span class="todo">articole, lucrări la conferințe, evenimente</span></p>
+    <p><b>Diseminare:</b> un articol științific este în pregătire, pentru o revistă cotată ISI din domeniul științei alimentelor. Lista publicațiilor va fi actualizată aici.</p>
   </div></section>
 
   <section id="team"><div class="wrap stack">
@@ -373,7 +425,7 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
         <p>Laborator de familie de patiserie și cofetărie din Dej, cunoscut la nivel local pentru produsele artizanale: choux, macarons, platouri, sărățele, candy bar-uri, torturi personalizate și de nuntă. S-a dezvoltat dintr-o mică afacere pornită în 2011 ca Selin Dina Întreprindere Individuală.</p>
         <p>Pe baza bilanțului financiar pe 2024, s-a clasat pe locul I în Top Profit România 2025, la categoria microîntreprinderi din industria alimentară din Dej. Prin acest proiect își extinde gama spre produse de patiserie premium, cu profil nutrițional îmbunătățit.</p>
         <div class="tags"><span>Patiserie artizanală</span><span>Top Profit România 2025</span></div>
-        <p>Responsabil din partea beneficiarului: Cristina Selin</p>
+        <p>Responsabil din partea beneficiarului: Cristina Gînga-Selin</p>
         <p><a href="https://dina-selin.ro/">dina-selin.ro</a> · <a href="https://www.instagram.com/dina.selin">Instagram</a></p>
       </div>
       <div class="org">
@@ -385,6 +437,8 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
       </div>
     </div>
     <dl class="ledger" aria-label="Fișa proiectului">
+      <div><dt>Titlu</dt><dd>Reformularea aluatului foietaj prin utilizarea emulgelurilor proteo-oleice pentru optimizarea profilului nutrițional</dd></div>
+      <div><dt>Stadiu</dt><dd>Finalizat; toate livrabilele realizate</dd></div>
       <div><dt>Competiția</dt><dd class="mono">PN-IV-INO-CI-2025-1</dd></div>
       <div><dt>Cod proiect</dt><dd class="mono">PN-IV-P7-7.1-CI-2025-0058</dd></div>
       <div><dt>Contract de finanțare</dt><dd>nr. 13CI/2026</dd></div>
@@ -414,7 +468,7 @@ footer .wrap { padding-block: 24px 48px; display: flex; flex-direction: column; 
     <img src="dinaselin.jpg" alt="Sigla Dina Selin">
   </div>
   <p>Acest proiect este finanțat de Ministerul Educației și Cercetării, prin UEFISCDI, în cadrul Planului Național de Cercetare, Dezvoltare și Inovare 2022-2027 (PNCDI IV), instrumentul Cec de inovare, cod proiect PN-IV-P7-7.1-CI-2025-0058, contract nr. 13CI/2026.</p>
-  <p>Ultima actualizare: 16 octombrie 2026</p>
+  <p>Ultima actualizare: 9 decembrie 2026</p>
 </div></footer>
 </div>
 
